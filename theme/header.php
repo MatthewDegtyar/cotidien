@@ -38,54 +38,74 @@
 			const overlay = document.getElementById('mobile-overlay');
 
 			function openMenu() {
+			if (nav && overlay) {
 				nav.classList.remove('translate-x-full');
 				nav.classList.add('translate-x-0');
 
 				overlay.classList.remove('opacity-0', 'pointer-events-none');
 				overlay.classList.add('opacity-100', 'pointer-events-auto');
 			}
+			}
 
 			function closeMenu() {
+			if (nav && overlay) {
 				nav.classList.add('translate-x-full');
 				nav.classList.remove('translate-x-0');
 
 				overlay.classList.add('opacity-0', 'pointer-events-none');
 				overlay.classList.remove('opacity-100', 'pointer-events-auto');
 			}
+			}
 
 			function openCart() {
+			if (cartView && overlay) {
 				cartView.classList.remove('translate-x-full');
 				cartView.classList.add('translate-x-0');
 
 				overlay.classList.remove('opacity-0', 'pointer-events-none');
 				overlay.classList.add('opacity-100', 'pointer-events-auto');
 			}
+			}
 
 			function closeCart() {
+			if (cartView && overlay) {
 				cartView.classList.add('translate-x-full');
 				cartView.classList.remove('translate-x-0');
 
 				overlay.classList.add('opacity-0', 'pointer-events-none');
 				overlay.classList.remove('opacity-100', 'pointer-events-auto');
 			}
+			}
 
+			// Event Listeners
+			if (toggle) {
 			toggle.addEventListener('click', () => {
 				openMenu();
 				closeCart();
 			});
+			}
 
+			if (closeBtn) {
 			closeBtn.addEventListener('click', closeMenu);
+			}
+
+			if (overlay) {
 			overlay.addEventListener('click', () => {
 				closeMenu();
 				closeCart();
 			});
+			}
 
+			if (cartToggle) {
 			cartToggle.addEventListener('click', () => {
 				openCart();
 				closeMenu();
 			});
+			}
 
+			if (cartClose) {
 			cartClose.addEventListener('click', closeCart);
+			}
 		});
 
 		document.addEventListener("DOMContentLoaded", function () {

@@ -74,6 +74,21 @@
 
 <?php wp_footer(); ?>
 
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const button = document.querySelector('.woocommerce-review-link');
+  const reviews = document.getElementById('reviews');
+
+  if (button && reviews) {
+    button.addEventListener('click', function (e) {
+      e.preventDefault();
+      reviews.style.display = 'block';
+      reviews.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+});
+
+</script>
 
 </body>
 </html>

@@ -268,7 +268,7 @@ textarea {
 }
 
 .custom-woo-product-display .product-thumbnail-wrapper img {
-	@apply h-[670px] w-[420px] object-cover transition-all duration-120 group-hover:scale-105;
+	@apply w-full h-auto object-cover transition-all duration-120 group-hover:scale-105;
 	border-radius: 0% !important;
 	display: block;
 	margin: 0 auto;

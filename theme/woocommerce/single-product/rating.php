@@ -31,7 +31,7 @@ $average      = $product->get_average_rating();
 
 if ( $rating_count > 0 && comments_open() ) : ?>
     <div class="woocommerce-product-rating" style="line-height: 1;">
-        <a href="#product-reviews" class="woocommerce-review-link review-scroll-link" rel="nofollow" style="display: inline-block; vertical-align: baseline; font-size: 0.85rem; text-decoration: none;">
+        <a href="#reviews" class="woocommerce-review-link review-scroll-link" rel="nofollow" style="display: inline-block; vertical-align: baseline; font-size: 0.85rem; text-decoration: none;">
             <span style="display: inline-block; vertical-align: baseline; margin-bottom: -2px;">
                 <?php echo wc_get_rating_html( $average, $rating_count ); ?>
             </span>

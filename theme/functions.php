@@ -1615,3 +1615,18 @@ function cotidien_remove_default_product_tabs() {
 }
 add_action('woocommerce_before_single_product', 'cotidien_remove_default_product_tabs', 1);
 
+// make sure reloading product page doesn't cause resubmission of add to cart form
+add_action('template_redirect', function () {
+    if (
+        is_product() &&
+        $_SERVER['REQUEST_METHOD'] === 'POST' &&
+        isset($_POST['add-to-cart']) &&
+        isset($_POST['variation_id']) &&
+        is_numeric($_POST['variation_id'])
+    ) {
+        wp_safe_redirect( get_permalink() );
+        exit;
+    }
+});
+
+

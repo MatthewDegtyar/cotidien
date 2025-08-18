@@ -32,6 +32,9 @@ get_header( 'shop' ); ?>
 			<?php the_post(); ?>
 
 			<?php wc_get_template_part( 'content', 'single-product' ); ?>
+			<div id="reviews" style="display: none;">
+				<?php comments_template(); ?>
+			</div>
 
 		<?php endwhile; ?>
 
