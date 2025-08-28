@@ -55,38 +55,24 @@ $prod_image_2 = get_theme_mod('home_prod_img_2', $default_img);
 			</div>
 
 			<!-- Desktop image hero -->
-			<div class="desktop-hero-wrapper hidden md:block">
-				<div class="absolute top-0 left-0 w-full h-full z-10">
-					<img class="w-full h-full object-cover" src="<?php echo esc_url($bottom_header); ?>"
-						alt="Cotidien" />
-				</div>
+			<div class="desktop-hero-wrapper hidden md:block relative w-full">
+				<!-- The image scales by width; height is automatic -->
+				<img
+					class="block mx-auto w-full h-auto object-contain"
+					src="<?php echo esc_url($bottom_header); ?>"
+					alt="Cotidien" />
 
-
-				<!-- Gradient: sits above the image -->
-				<!-- <div class="absolute top-0 left-0 w-full h-full bg-black/40 lg:bg-gradient-to-r lg:from-black/40 lg:via-black/10 lg:to-black/0 z-20 pointer-events-none"></div> -->
-
-				<!-- Content: defines the natural size of the div -->
-				<div class="main-content-width my-[50px] z-30 text-white max-w-[650px] relative">
-					<h2 class="text-[28px] lg:text-[36px] font-cormorant"
-						style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);">COTIDIEN</h2>
-					<p class="text-[20px] lg:text-[20px] font-cormorant"
-						style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);">(koh-tee-dee-ahn)</p>
-					<br>
-					<p class="text-[16px] lg:text-[16px]" style="text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);">"Cote"
-						(꽃), the Korean word for flower, and "quotidien," the French word for everyday, reflect our
-						mission: to create beautiful, elevated pieces that seamlessly fit into your wardrobe.</p>
-
-					<div class="mt-8">
-						<a href="/shop"
-							class="font-cormorant bg-white text-[24px] text-black px-8 py-2 hover:brightness-75">
-							View Collection I
-						</a>
-					</div>
+				<!-- Centered + lower text overlay -->
+				<div class="absolute inset-x-0 bottom-40 z-30 flex justify-center">
+					<a href="/shop"
+					class="font-cormorant font-normal antialiased text-[36px] text-white px-8 py-2 hover:brightness-75 [text-shadow:0_1px_6px_rgba(0,0,0,0.3)]">
+					— COTIDIEN CHAPTER I —
+					</a>
 				</div>
 			</div>
 		</div>
-	<section class="landing-subimages w-full max-w-full mx-auto mt-4 px-0">
-		<div class="flex gap-x-4 max-w-full">
+	<section class="landing-subimages w-full max-w-full mx-auto px-0">
+		<div class="flex max-w-full">
 			<a href="/product/margot-dress-ivory" class="w-1/2 relative flex items-center justify-center overflow-hidden">
 			<img
 				src="<?php echo esc_url($prod_image_1); ?>"
