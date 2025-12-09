@@ -157,9 +157,11 @@
     margin-bottom: 16px;
     user-select: none;
     cursor: pointer;
+    font-family: "Forum";
 }
 
 .product-tabs-css nav label {
+    font-family: "Forum";
     margin-right: 10px;
     font-weight: 600;
     border-bottom: 1px solid transparent;
@@ -174,6 +176,7 @@
 .product-tabs-css input#tab-size-fit:checked~nav label[for="tab-size-fit"] {
     border-color: #000;
     color: #000;
+    font-family: "Forum";
 }
 
 /* Hide all tab contents */
@@ -181,6 +184,7 @@
     display: none;
     font-size: 16px;
     color: #333;
+    font-family: "Forum";
 }
 
 /* Show the active tab content */
@@ -192,13 +196,14 @@
 
 .product-tabs-css p {
     @apply text-xs;
-    font-style: italic;
     margin-bottom: 1em;
+    font-family: "Forum";
 }
 
 .product-tabs-css h4 {
     @apply text-xs font-bold;
     margin-bottom: 1em;
+    font-family: "Forum";
 }
 
 /* Larger fonts for tablets and up */
@@ -241,7 +246,7 @@
 }
 
 .related.products>h2 {
-    @apply font-cormorant text-xl md:text-3xl;
+    @apply font-forum text-xl md:text-3xl;
     font-weight: 500;
     margin-bottom: 1.5rem;
     text-transform: uppercase;
@@ -325,6 +330,7 @@
     line-height: normal !important;
     text-align: center;
     padding: 0 !important;
+    font-family: "Forum";
 }
 
 /* Add black border ring when selected */
@@ -362,6 +368,7 @@
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
     text-align: center;
     font-size: 0.875rem;
+    font-family: "Forum";
 }
 
 /* Selected state */
@@ -396,6 +403,7 @@ th.label>label[for="color"] {
 
 th.label>span {
     font-weight: bold;
+    font-family: "Forum";
 }
 
 th.label>span#selected-option-size,
@@ -404,4 +412,5 @@ th.label>.variation-label#selected-option-size,
 th.label>.variation-label#selected-option-pa_button-type {
     display: none !important;
     font-weight: 300 !important;
+    font-family: "Forum";
 }

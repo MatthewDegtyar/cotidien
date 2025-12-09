@@ -21,10 +21,12 @@ module.exports = {
 	theme: {
 		extend: {
 			fontFamily: {
-				cormorant: ['Cormorant Garamond', 'serif'],
+				normal: ['Forum', 'serif'],
+				sans: ['Forum', 'serif'],
+				forum: ['Forum', 'serif'],
 				jakarta: ['Plus Jakarta Sans', 'sans-serif'],
-			  },
-			  fontWeight: {
+			},
+			fontWeight: {
 				hairline: '100',
 				thin: '200',
 				light: '300',
@@ -34,7 +36,7 @@ module.exports = {
 				bold: '700',
 				extrabold: '800',
 				black: '900',
-			  },
+			},
 			typography: (theme) => ({
 				/**
 				 * Tailwind Typography’s default styles are opinionated, and

@@ -6,11 +6,11 @@ get_header();
 ?>
 
 <main class="terms-and-conditions-page main-content-width">
-  <h1 class="text-[36px] mb-6 font-cormorant">Terms and Conditions</h1>
+  <h1 class="text-[24px] font-forum">Terms and Conditions</h1>
 
   <section>
     <p class="text-sm text-gray-500 mb-6">
-      <strong class="font-semibold">Effective Date:</strong> <em>April 30, 2025</em>
+      Effective Date: <em>April 30, 2025</em>
     </p>
 
     <p>
@@ -23,7 +23,7 @@ get_header();
       services.
     </p>
 
-    <div class="space-y-12">
+    <div class="space-y-4">
       <div>
         <h2 class="text-xl font-semibold mb-2">1. Eligibility and Acceptance</h2>
         <p>By accessing the Services, you confirm that you are legally permitted to enter into a binding agreement in
@@ -145,7 +145,7 @@ get_header();
         <p class="mb-2">If you have any questions about these Terms and Conditions, contact us at:</p>
         <address class="not-italic text-sm text-gray-700">
           Cotidien<br>
-          <a href="mailto:dossier.hui@gmail.com" class="underline">dossier.hui@gmail.com</a>
+          <a href="mailto:sophia@cotidienlabel.com" class="underline">info@cotidienlabel.com</a>
         </address>
       </div>
     </div>

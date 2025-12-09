@@ -6,7 +6,7 @@ get_header();
 ?>
 
 <main class="threads-page main-content-width">
-  <h1 class="text-[36px] mb-6 font-cormorant">Threads</h1>
+  <h1 class="text-[36px] mb-6 font-forum">Threads</h1>
   <div class="threads-grid grid md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-16">
 
     <?php
@@ -28,7 +28,7 @@ get_header();
             </a>
           <?php endif; ?>
           <div class="p-4">
-            <h2 class="text-[24px] font-semibold mb-1 font-cormorant">
+            <h2 class="text-[24px] font-semibold mb-1 font-forum">
               <a href="<?php the_permalink(); ?>" class="text-black hover:underline"><?php the_title(); ?></a>
             </h2>
             <div class="text-sm text-gray-500">

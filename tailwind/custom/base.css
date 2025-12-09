@@ -20,10 +20,17 @@ body {
 
 .page-title,
 .entry-title {
-	@apply font-cormorant mb-6 text-start text-3xl;
+	@apply font-forum mb-6 text-start text-3xl;
 
 	@apply w-full px-4 lg:px-[50px];
 }
+
+.logo-img {
+	height: 100% !important;
+	max-height: 100% !important;
+	display: block;
+}
+
 
 .wp-block-woocommerce-checkout-order-summary-block {
 	background-color: #f7f5f1;
@@ -38,7 +45,7 @@ body {
 }
 
 .wc-block-components-checkout-step h2 {
-	@apply font-cormorant;
+	@apply font-forum;
 }
 
 .wc-block-components-checkout-step input,
@@ -94,6 +101,7 @@ textarea {
 	border: 1px solid #101010;
 	color: white;
 	transition: background-color 0.3s;
+	font-family: "Forum";
 }
 
 .variation-option[disabled] {
@@ -170,6 +178,7 @@ textarea {
 	height: 50px !important;
 	background-color: black !important;
 	color: white !important;
+	font-family: "Forum";
 }
 
 .cart {
@@ -275,14 +284,14 @@ textarea {
 }
 
 .custom-woo-product-display .product-thumbnail-wrapper h2 {
-	@apply font-jakarta mt-2 md:text-xl;
+	@apply font-forum mt-2 md:text-xl;
 	font-weight: 500;
 	/* text-transform: uppercase; */
 	margin: 0.5rem 0 0 0;
 }
 
 .custom-woo-product-display .product-thumbnail-wrapper div {
-	@apply font-jakarta mt-2 md:text-xl;
+	@apply font-forum mt-2 md:text-xl;
 	font-weight: 500;
 	margin-top: 0.25rem;
 }
@@ -310,10 +319,11 @@ ul.products.columns-4 {
 
 @media (max-width: 960px) {
 	ul.products.columns-4 {
-		display: flex !important;
-		flex-direction: column !important;
+		display: grid !important;
+		grid-template-columns: repeat(2, 1fr) !important;
+		gap: 16px !important;
+		/* adjust as needed */
 		width: 100%;
-		align-items: center;
 	}
 }
 
@@ -344,7 +354,7 @@ ul.products.columns-4::after {
 }
 
 .cus-page-title {
-	@apply font-cormorant mb-4 text-[36px] font-medium tracking-wide;
+	@apply font-forum mb-4 text-[36px] font-medium tracking-wide;
 }
 
 .onsale {
@@ -362,12 +372,12 @@ ul.products.columns-4::after {
 }
 
 .woocommerce-Price-amount {
-	@apply font-jakarta;
+	@apply font-forum;
 }
 
 .woocommerce div.product .product_title {
 	@apply text-2xl md:text-3xl mt-2;
-	font-family: "Cormorant Garamond";
+	font-family: "Forum";
 	font-weight: 300;
 	text-transform: uppercase;
 }
@@ -377,14 +387,16 @@ ul.products.columns-4::after {
 }
 
 .custom-quantity-label {
-	@apply font-jakarta text-[16px] font-bold;
+	@apply font-forum text-[16px] font-bold;
 	margin-top: 16px !important;
 }
 
 .single_add_to_cart_button button {}
 
+/* Label for Size and other button labels */
 .woocommerce div.product form.cart .variations {
 	margin-bottom: 0px !important;
+	font-family: "Forum";
 }
 
 .variations_form .reset_variations {
@@ -419,7 +431,7 @@ ul.products.columns-4::after {
 
 .prose:where(ul > li):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
 	padding-inline-start: 0px !important;
-	@apply font-jakarta text-[16px] font-medium;
+	@apply font-forum text-[16px] font-medium;
 }
 
 .prose :where(li):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
@@ -531,7 +543,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 }
 
 .cart_totals h2 {
-	@apply font-cormorant;
+	@apply font-forum;
 }
 
 .actions button {
@@ -795,7 +807,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 }
 
 .wc-block-components-title {
-	@apply font-cormorant;
+	@apply font-forum;
 }
 
 .wc-block-components-checkout-step__title {
@@ -829,6 +841,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 
 .cart-view .custom-quantity-label {
 	display: none !important;
+	font-family: "Forum";
 }
 
 .cart-view .variation dd {
@@ -839,6 +852,34 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 	margin-bottom: 16px !important;
 	margin-top: 8px !important;
 }
+
+/* Ensure flex column layout for header/body/footer */
+.cart-view {
+	display: flex;
+	flex-direction: column;
+}
+
+/* Scroll only the middle section */
+.cart-body {
+	flex-grow: 1;
+	overflow-y: auto;
+	padding-right: 0.5rem;
+	/* avoids scrollbar overlap */
+}
+
+/* Keep header and footer fixed in place */
+.cart-header,
+.cart-footer {
+	flex-shrink: 0;
+}
+
+.cart-view a,
+.cart-view .variation dt,
+.cart-view .variation dd,
+.cart-view .variation p {
+	font-family: "Forum", serif;
+}
+
 
 .woocommerce-variation-availability {
 	display: none !important;
@@ -938,7 +979,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 	align-items: center;
 	padding-left: 0;
 	padding-right: 0;
-	@apply font-cormorant;
+	@apply font-forum;
 }
 
 @media (width >=64rem) {
@@ -957,7 +998,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
-	@apply font-cormorant;
+	@apply font-forum;
 }
 
 .post .entry-content h3 {
@@ -968,7 +1009,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
-	@apply font-cormorant;
+	@apply font-forum;
 }
 
 .post .entry-content h4 {
@@ -976,7 +1017,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 	margin-top: 2rem;
 	margin-bottom: 0.75rem;
 	color: #333;
-	@apply font-cormorant;
+	@apply font-forum;
 }
 
 .post .entry-content h5 {
@@ -984,7 +1025,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 	margin-top: 1.75rem;
 	margin-bottom: 0.5rem;
 	color: #444;
-	@apply font-cormorant;
+	@apply font-forum;
 }
 
 .post .entry-content h6 {
@@ -992,7 +1033,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 	margin-top: 1.5rem;
 	margin-bottom: 0.5rem;
 	color: #555;
-	@apply font-cormorant;
+	@apply font-forum;
 }
 
 .post .entry-content p {
@@ -1114,6 +1155,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 .search-form label {
 	font-size: 1em;
 	font-weight: bold;
+	font-family: "Forum";
 }
 
 /* Input field styling */
@@ -1388,6 +1430,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 	display: flex;
 	background-color: rgba(0, 0, 0, 0.4);
 	/* 20% opacity black background */
+	font-family: "Forum";
 }
 
 /* General Layout */
@@ -1396,14 +1439,12 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 	font-size: 16px;
 	margin-top: 12px;
 	margin-bottom: 12px;
-	font-weight: 600;
-	font-family: "Cormorant Garamond";
+	font-family: "Forum";
 }
 
 .privacy-policy-page h3 {
 	font-size: 14px;
-	font-weight: 600;
-	font-family: "Cormorant Garamond";
+	font-family: "Forum";
 	margin-top: 8px;
 	margin-bottom: 8px;
 }
@@ -1422,7 +1463,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 
 .privacy-policy-page address {
 	margin-top: 16px;
-	font-family: "Cormorant Garamond";
+	font-family: "Forum";
 }
 
 .privacy-policy-page strong {
@@ -1436,7 +1477,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 	}
 
 	.privacy-policy-page h1 {
-		font-size: 36px;
+		font-size: 28px;
 	}
 
 	.privacy-policy-page h2 {
@@ -1454,14 +1495,12 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 	font-size: 16px;
 	margin-top: 12px;
 	margin-bottom: 12px;
-	font-weight: 600;
-	font-family: "Cormorant Garamond";
+	font-family: "Forum";
 }
 
 .terms-and-conditions-page h3 {
 	font-size: 14px;
-	font-weight: 600;
-	font-family: "Cormorant Garamond";
+	font-family: "Forum";
 	margin-top: 8px;
 	margin-bottom: 8px;
 }
@@ -1480,7 +1519,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 
 .terms-and-conditions-page address {
 	margin-top: 16px;
-	font-family: "Cormorant Garamond";
+	font-family: "Forum";
 }
 
 .terms-and-conditions-page strong {
@@ -1494,7 +1533,7 @@ table.wc-block-cart-items .wc-block-cart-items__row,
 	}
 
 	.terms-and-conditions-page h1 {
-		font-size: 36px;
+		font-size: 28px;
 	}
 
 	.terms-and-conditions-page h2 {
@@ -1600,7 +1639,7 @@ html {
 
 /* Reformation‑inspired banner */
 .ref-banner {
-	--bg: #f9f6cd;
+	--bg: #6a6f7a;
 	/* soft neutral */
 	--text: #1d1d1d;
 	/* near‑black */
@@ -1611,7 +1650,6 @@ html {
 	font-size: 0.9375rem;
 	/* 15 px */
 	letter-spacing: 0.02em;
-	text-transform: lowercase;
 	font-weight: 600;
 	border-bottom: 2px solid var(--accent);
 	margin-bottom: 1rem;
@@ -1620,7 +1658,7 @@ html {
 }
 
 .ref-banner {
-	--bg: #f9f6cd;
+	--bg: #f7f5f1;
 	/* soft neutral */
 	--text: #1d1d1d;
 	/* near‑black */
@@ -1631,7 +1669,6 @@ html {
 	font-size: 0.9375rem;
 	/* 15 px */
 	letter-spacing: 0.02em;
-	text-transform: lowercase;
 	font-weight: 600;
 	border-bottom: 2px solid var(--accent);
 	margin-bottom: 1rem;
@@ -1708,9 +1745,9 @@ a.footer-logo {
 		left: 50%;
 		transform: translate(-50%, -50%);
 		color: white;
-		font-family: 'Cormorant Garamond', serif;
+		font-family: 'Forum', serif;
 		font-weight: 500;
-		font-size: 36px;
+		font-size: 48px;
 		text-align: center;
 		pointer-events: none;
 		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
@@ -1724,8 +1761,9 @@ a.footer-logo {
 		left: 50%;
 		transform: translate(-50%, -50%);
 		color: white;
+		font-family: "Forum";
 		font-weight: 400;
-		font-size: 14px;
+		font-size: 20px;
 		text-align: center;
 		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9);
 		z-index: 2;
@@ -1779,7 +1817,7 @@ a.footer-logo {
 		left: 50%;
 		transform: translate(-50%, -50%);
 		color: white;
-		font-family: 'Cormorant Garamond', serif;
+		font-family: 'Forum', serif;
 		font-weight: 500;
 		font-size: 24px;
 		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
@@ -1796,6 +1834,7 @@ a.footer-logo {
 		left: 50%;
 		transform: translate(-50%, -50%);
 		color: white;
+		font-family: "Forum";
 		font-weight: 400;
 		font-size: 14px;
 		text-align: center;
@@ -1853,6 +1892,7 @@ form.woocommerce-ordering {
 	font-size: 14px !important;
 	color: black !important;
 	pointer-events: none !important;
+	font-family: "Forum";
 }
 
 .woocommerce-ordering .select-wrapper::after {
@@ -1897,12 +1937,12 @@ form.woocommerce-ordering {
 	}
 
 	.video-text-overlay h2 {
-		font-family: 'Cormorant Garamond';
+		font-family: 'Forum';
 		/* make sure you have this font loaded */
 		font-size: 1.25rem;
 		/* text-3xl in Tailwind = 30px */
 		font-weight: 400;
-		/* Tailwind font-cormorant often uses normal weight */
+		/* Tailwind font-forum often uses normal weight */
 		margin: 0;
 		text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 	}
@@ -2048,4 +2088,166 @@ mushed together*/
 		text-align: center !important;
 	}
 
+}
+
+/* Center name and price under product image */
+.product-thumbnail-wrapper .flex {
+	display: block !important;
+	/* overrides flexbox row layout */
+	text-align: center;
+	/* centers name and price */
+}
+
+/* Product name */
+.product-thumbnail-wrapper h2 {
+	display: block;
+	margin: 0;
+	font-family: "Forum", serif;
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 1.3;
+}
+
+/* Product price */
+.product-thumbnail-wrapper .woocommerce-Price-amount {
+	display: block;
+	/* forces new line under name */
+	margin-top: 4px;
+	font-family: "Forum", serif;
+	font-size: 14px;
+	font-weight: 400;
+	color: #000;
+}
+
+.mailpoet_form,
+.mailpoet_form * {
+	font-family: 'Forum', serif !important;
+	color: white !important;
+	background: transparent !important;
+	letter-spacing: 0.03em;
+}
+
+.mailpoet_form {
+	@apply flex flex-col items-center gap-3 w-full;
+}
+
+.mailpoet_paragraph {
+	@apply w-full;
+}
+
+.mailpoet_form input[type="email"],
+.mailpoet_form input[type="text"] {
+	@apply border border-white/60 rounded-xl px-4 py-3 w-full text-center text-base bg-transparent placeholder-white/70 focus:outline-none focus:border-white;
+}
+
+.mailpoet_submit {
+	@apply bg-white text-black uppercase tracking-wide px-6 py-3 rounded-2xl hover:bg-neutral-100 transition-all;
+}
+
+.woocommerce .upsells h2.woocommerce-loop-product__title,
+.woocommerce .upsells h2.woocommerce-product-upsells__title,
+.woocommerce .upsells h2.woocommerce_product_upsells_products_heading,
+.woocommerce .upsells h2 {
+	font-family: 'Forum', serif !important;
+	font-weight: 400;
+	letter-spacing: 0.02em;
+}
+
+.onsale {
+	display: none !important;
+}
+
+/** Woocommerce cart page */
+body.woocommerce-cart .cart_item,
+body.woocommerce-cart .cart_item a,
+body.woocommerce-cart .cart_item div,
+body.woocommerce-cart .cart_item span,
+body.woocommerce-cart .cart_item p {
+	font-family: 'Forum', serif !important;
+}
+
+body.woocommerce-cart .cart_item .flex.flex-col a {
+	font-size: 17px;
+	line-height: 1.2;
+	margin-bottom: 6px;
+}
+
+body.woocommerce-cart .cart_item .text-sm {
+	font-size: 15px;
+	line-height: 1.2;
+}
+
+body.woocommerce-cart .cart_item {
+	padding: 12px 0 !important;
+	margin-bottom: 8px !important;
+}
+
+body.woocommerce-cart .cart_item .h-\[150px\] {
+	height: auto !important;
+}
+
+body.woocommerce-cart .cart_item .flex.flex-col.text-right {
+	justify-content: space-between !important;
+	min-height: 100px;
+}
+
+body.woocommerce-cart .product-quantity {
+	margin-top: 4px !important;
+}
+
+body.woocommerce-cart .border-b {
+	border-bottom-width: 1px !important;
+	margin-top: 12px;
+}
+
+body.woocommerce-cart .cart_item a {
+	color: black !important;
+}
+
+/* Make ALL coupon + update-cart section use Forum font */
+body.woocommerce-cart .custom-cart-coupon,
+body.woocommerce-cart .custom-cart-coupon * {
+	font-family: 'Forum', serif !important;
+}
+
+/* Proceed to Checkout button: use Forum font */
+body.woocommerce-cart .checkout-button-1,
+body.woocommerce-cart .checkout-button-1 * {
+	font-family: 'Forum', serif !important;
+}
+
+/* Subtotal + total + labels using Forum font */
+body.woocommerce-cart .custom-cart-summary,
+body.woocommerce-cart .custom-cart-summary *,
+body.woocommerce-cart .cart-subtotal,
+body.woocommerce-cart .cart-subtotal *,
+body.woocommerce-cart .cart-total,
+body.woocommerce-cart .cart-total *,
+body.woocommerce-cart .cart_totals,
+body.woocommerce-cart .cart_totals * {
+	font-family: 'Forum', serif !important;
+}
+
+/* Make quantity input background solid white */
+.quantity-wrapper input.qty {
+	background-color: #ffffff !important;
+	color: #000;
+	/* ensure text is visible */
+	border: none !important;
+	/* remove unwanted borders */
+	box-shadow: none !important;
+	/* remove default Woo shadows */
+	text-align: center;
+	/* nicer alignment */
+}
+
+/* Optional: give the whole box a border so all 3 elements look unified */
+.quantity-wrapper {
+	background: #fff;
+	border: 1px solid #000;
+	padding: 1px 1px;
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	/* spacing between -, number, + */
 }

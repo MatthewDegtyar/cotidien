@@ -17,6 +17,7 @@
 	<meta charset="<?php bloginfo('charset'); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<meta name="p:domain_verify" content="b6b7d1608ef3e2415187419cce45e95c" />
 	<?php wp_head(); ?>
 </head>
 
@@ -38,73 +39,73 @@
 			const overlay = document.getElementById('mobile-overlay');
 
 			function openMenu() {
-			if (nav && overlay) {
-				nav.classList.remove('translate-x-full');
-				nav.classList.add('translate-x-0');
+				if (nav && overlay) {
+					nav.classList.remove('translate-x-full');
+					nav.classList.add('translate-x-0');
 
-				overlay.classList.remove('opacity-0', 'pointer-events-none');
-				overlay.classList.add('opacity-100', 'pointer-events-auto');
-			}
+					overlay.classList.remove('opacity-0', 'pointer-events-none');
+					overlay.classList.add('opacity-100', 'pointer-events-auto');
+				}
 			}
 
 			function closeMenu() {
-			if (nav && overlay) {
-				nav.classList.add('translate-x-full');
-				nav.classList.remove('translate-x-0');
+				if (nav && overlay) {
+					nav.classList.add('translate-x-full');
+					nav.classList.remove('translate-x-0');
 
-				overlay.classList.add('opacity-0', 'pointer-events-none');
-				overlay.classList.remove('opacity-100', 'pointer-events-auto');
-			}
+					overlay.classList.add('opacity-0', 'pointer-events-none');
+					overlay.classList.remove('opacity-100', 'pointer-events-auto');
+				}
 			}
 
 			function openCart() {
-			if (cartView && overlay) {
-				cartView.classList.remove('translate-x-full');
-				cartView.classList.add('translate-x-0');
+				if (cartView && overlay) {
+					cartView.classList.remove('translate-x-full');
+					cartView.classList.add('translate-x-0');
 
-				overlay.classList.remove('opacity-0', 'pointer-events-none');
-				overlay.classList.add('opacity-100', 'pointer-events-auto');
-			}
+					overlay.classList.remove('opacity-0', 'pointer-events-none');
+					overlay.classList.add('opacity-100', 'pointer-events-auto');
+				}
 			}
 
 			function closeCart() {
-			if (cartView && overlay) {
-				cartView.classList.add('translate-x-full');
-				cartView.classList.remove('translate-x-0');
+				if (cartView && overlay) {
+					cartView.classList.add('translate-x-full');
+					cartView.classList.remove('translate-x-0');
 
-				overlay.classList.add('opacity-0', 'pointer-events-none');
-				overlay.classList.remove('opacity-100', 'pointer-events-auto');
-			}
+					overlay.classList.add('opacity-0', 'pointer-events-none');
+					overlay.classList.remove('opacity-100', 'pointer-events-auto');
+				}
 			}
 
 			// Event Listeners
 			if (toggle) {
-			toggle.addEventListener('click', () => {
-				openMenu();
-				closeCart();
-			});
+				toggle.addEventListener('click', () => {
+					openMenu();
+					closeCart();
+				});
 			}
 
 			if (closeBtn) {
-			closeBtn.addEventListener('click', closeMenu);
+				closeBtn.addEventListener('click', closeMenu);
 			}
 
 			if (overlay) {
-			overlay.addEventListener('click', () => {
-				closeMenu();
-				closeCart();
-			});
+				overlay.addEventListener('click', () => {
+					closeMenu();
+					closeCart();
+				});
 			}
 
 			if (cartToggle) {
-			cartToggle.addEventListener('click', () => {
-				openCart();
-				closeMenu();
-			});
+				cartToggle.addEventListener('click', () => {
+					openCart();
+					closeMenu();
+				});
 			}
 
 			if (cartClose) {
-			cartClose.addEventListener('click', closeCart);
+				cartClose.addEventListener('click', closeCart);
 			}
 		});
 
@@ -124,21 +125,24 @@
 	</script>
 
 	<header id="masthead" class="fixed top-0 left-0 right-0 z-50 bg-white">
-		<!-- <div class="w-full bg-[#f9f6cd] text-black text-center py-2 text-xs sm:text-base font-medium tracking-wide">
-			Memorial Day Sale — <span class="underline">25% Off Sitewide</span> — code <strong>SUMMER25</strong>
+		<!-- <div
+			class="w-full bg-black text-white text-center py-2 lg:text-lg sm:text-base font-medium font-forum tracking-wide">
+			Black Friday 30% Off Sitewide
 		</div> -->
-
-
 		<div class="main-content-width h-[80px] lg:h-[120px] flex flex-row items-center">
 			<div class="w-full flex flex-row justify-between items-center lg:justify-normal">
 
 
-				<a href="/" class="flex items-center"><span
-						class="text-2xl lg:text-3xl font-cormorant uppercase tracking-wide">Cotidien</span></a>
+				<a href="/" class="flex items-center h-[50px] md:h-[60px] lg:h-[100px]">
+					<img src="<?= get_template_directory_uri(); ?>/assets/img/cotidien-logo.svg" alt="Cotidien Logo"
+						class="logo-img max-h-full w-auto block">
+				</a>
+
+
 				<div class="flex-row items-center w-full justify-between hidden lg:flex">
 					<nav class="lg:flex flex-row gap-[48px] ml-[48px]">
-						<a href="/shop" class="nav-link">Shop</a>
-						<a href="/about" class="nav-link">About</a>
+						<a href="/shop" class="font-forum nav-link">Shop</a>
+						<a href="/about" class="font-forum nav-link">About</a>
 						<!-- <a href="/threads" class="nav-link">Threads</a> -->
 					</nav>
 
@@ -187,13 +191,19 @@
 			</div>
 		</div>
 	</header>
+	<!-- EDIT THIS TO TWEAK THE HEADER DROP HEIGHT -->
 	<div class="pt-[80px] lg:pt-[120px]"></div>
 
 	<?php if (!is_cart() && function_exists('WC')): ?>
-		<div id="cart-view" class="cart-view">
-			<div class="w-full flex flex-row justify-between items-center mb-4">
+		<div id="cart-view"
+			class="cart-view fixed top-0 right-0 w-[400px] max-w-full bg-white h-screen z-[1000] flex flex-col p-6 shadow-lg">
+
+			<!-- Header -->
+			<div class="cart-header flex justify-between items-center mb-4 shrink-0">
 				<div></div>
-				<span class="font-cormorant text-[32px]">Cart (<?php echo WC()->cart->get_cart_contents_count(); ?>)</span>
+				<span class="font-forum text-[32px]">
+					Cart (<?php echo WC()->cart->get_cart_contents_count(); ?>)
+				</span>
 				<button id="cart-close" class="cursor-pointer">
 					<svg class="w-8 h-8 text-black" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
 						height="24" fill="none" viewBox="0 0 24 24">
@@ -203,14 +213,14 @@
 				</button>
 			</div>
 
-			<?php if (function_exists('WC')):
-				$cart = WC()->cart->get_cart();
-				?>
-				<div class="max-h-[calc(100vh-100px)] overflow-y-scroll space-y-6">
-					<?php if (empty($cart)): ?>
+			<!-- Cart Body (scrolls) -->
+			<div class="cart-body flex-1 overflow-y-auto pr-2 space-y-6">
+				<?php if (function_exists('WC')):
+					$cart = WC()->cart->get_cart();
+					if (empty($cart)): ?>
 						<p class="text-center text-gray-500">Your cart is currently empty.</p>
-					<?php else: ?>
-						<?php foreach ($cart as $cart_item_key => $cart_item):
+					<?php else:
+						foreach ($cart as $cart_item_key => $cart_item):
 							$product = $cart_item['data'];
 							if (!$product || !$product->exists())
 								continue;
@@ -219,10 +229,9 @@
 							$product_name = $product->get_name();
 							$product_permalink = $product->is_visible() ? $product->get_permalink($cart_item) : '';
 							$product_thumbnail = $product->get_image('woocommerce_thumbnail', ['class' => 'w-24 h-24 object-cover rounded-lg']);
-							$product_price = WC()->cart->get_product_price($product);
 							$quantity = $cart_item['quantity'];
 							?>
-							<div class="flex items-start gap-4 pb-4">
+							<div class="flex items-start gap-4 pb-4 border-b border-gray-200">
 								<div class="cart-menu-img-wrapper">
 									<?php echo $product_thumbnail; ?>
 								</div>
@@ -230,49 +239,65 @@
 									<div class="flex justify-between items-start">
 										<div class="flex flex-col h-[150px] justify-between">
 											<div class="flex flex-col">
-												<a href="<?php echo esc_url($product_permalink); ?>" class=" hover:underline">
+												<a href="<?php echo esc_url($product_permalink); ?>" class="hover:underline">
 													<?php echo esc_html($product_name); ?>
 												</a>
 												<div>
-													<?php
-													// Meta data.
-													echo wc_get_formatted_cart_item_data($cart_item); // PHPCS: XSS ok.
-													?>
+													<?php echo wc_get_formatted_cart_item_data($cart_item); ?>
 												</div>
 											</div>
 											<div class="product-quantity mt-2"
 												data-title="<?php esc_attr_e('Quantity', 'woocommerce'); ?>">
-												<div class="quantity-wrapper">
+												<div
+													class="quantity-wrapper flex items-center <?php echo ($cart_item['quantity'] >= $max_quantity) ? 'quantity-maxed' : ''; ?>">
+
+
+													<!-- Minus button -->
 													<button type="button" class="qty-btn minus">−</button>
+
 													<?php
 													if ($product->is_sold_individually()) {
 														$min_quantity = 1;
 														$max_quantity = 1;
 													} else {
-														$min_quantity = 1; // Minimum quantity
-														$max_quantity = $product->get_max_purchase_quantity(); // Max quantity
+														$min_quantity = 1;
+														$max_quantity = $product->get_max_purchase_quantity();
 													}
-
-													echo woocommerce_quantity_input(
-														array(
-															'input_name' => "cart[{$cart_item_key}][qty]",
-															'input_value' => $cart_item['quantity'],
-															'max_value' => $max_quantity,
-															'min_value' => $min_quantity,
-															'step' => 1, // Quantity change step
-															'product_name' => $product_name,
-														),
-														$product,
-														false
-													);
 													?>
+
+													<!-- Visible quantity number -->
+													<div class="current-qty-display mx-3 font-forum text-lg">
+														<?php echo $cart_item['quantity']; ?>
+													</div>
+
+													<!-- Hidden WooCommerce quantity input -->
+													<div class="hidden">
+														<?php
+														echo woocommerce_quantity_input(
+															array(
+																'input_name' => "cart[{$cart_item_key}][qty]",
+																'input_value' => $cart_item['quantity'],
+																'max_value' => $max_quantity,
+																'min_value' => $min_quantity,
+																'step' => 1,
+																'product_name' => $product_name,
+															),
+															$product,
+															false
+														);
+														?>
+													</div>
+
+													<!-- Plus button -->
 													<button type="button" class="qty-btn plus">+</button>
+
 												</div>
 											</div>
+
 										</div>
 										<div class="flex flex-col">
 											<div class="text-right font-medium">
-												<?php echo apply_filters('woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal($product, $cart_item['quantity']), $cart_item, $cart_item_key) ?>
+												<?php echo apply_filters('woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal($product, $cart_item['quantity']), $cart_item, $cart_item_key); ?>
 											</div>
 											<form action="<?php echo esc_url(wc_get_cart_remove_url($cart_item_key)); ?>" method="post"
 												class="mt-4">
@@ -282,36 +307,39 @@
 											</form>
 										</div>
 									</div>
-
 								</div>
 							</div>
-						<?php endforeach; ?>
-					<?php endif; ?>
-				</div>
-			<?php endif; ?>
-
-			<div class="flex justify-end mt-4">
-				<button id="update-cart-button" class="bg-gray-400 py-1 px-4 text-white" disabled>
-					Update Cart
-				</button>
+						<?php endforeach;
+					endif;
+				endif; ?>
 			</div>
 
-
-			<?php if (!empty($cart)): ?>
-				<div class="mt-4 w-full ">
-					<div class="flex justify-between items-center text-lg font-medium mb-2 w-full">
-						<span>Subtotal</span>
-						<span><?php echo WC()->cart->get_cart_subtotal(); ?></span>
-					</div>
-					<a href="<?php echo esc_url(wc_get_checkout_url()); ?>"
-						class="w-full h-[50px] text-[18px] bg-black text-white text-center flex items-center justify-center  transition">
-						Checkout
-					</a>
+			<!-- Footer (subtotal + checkout) -->
+			<div class="cart-footer mt-4 shrink-0 border-t border-gray-200 pt-4">
+				<div class="flex justify-end mb-3">
+					<button id="update-cart-button" class="bg-gray-400 py-1 px-4 text-white text-sm" disabled>
+						Update Cart
+					</button>
 				</div>
-			<?php endif; ?>
-		</div>
 
+				<?php if (!empty($cart)): ?>
+					<div class="w-full mb-24">
+						<div class="flex justify-between items-center text-lg font-medium mb-3">
+							<span>Subtotal</span>
+							<span><?php echo WC()->cart->get_cart_subtotal(); ?></span>
+						</div>
+						<a href="<?php echo esc_url(wc_get_checkout_url()); ?>"
+							class="w-full h-[50px] text-[18px] bg-black text-white text-center flex items-center justify-center transition">
+							Checkout
+						</a>
+					</div>
+				<?php endif; ?>
+			</div>
+
+		</div>
 	<?php endif; ?>
+
+
 	<nav id="mobile-nav"
 		class="lg:hidden fixed top-0 right-0 w-full sm:w-[400px] h-full bg-white border-l-2 border-[#D9D9D9] transform translate-x-full transition-transform duration-300 ease-in-out z-50 p-6">
 		<div class="w-full flex flex-row-reverse">
@@ -324,9 +352,9 @@
 			</button>
 		</div>
 		<div class="flex flex-col gap-6 text-lg">
-			<a href="/">Home</a>
-			<a href="/shop">Shop</a>
-			<a href="/about">About</a>
+			<a href="/" class="font-forum">HOME</a>
+			<a href="/shop" class="font-forum">SHOP</a>
+			<a href="/about" class="font-forum">ABOUT</a>
 			<!-- <a href="/threads">Threads</a> -->
 		</div>
 	</nav>
@@ -364,12 +392,16 @@
 						if (currentValue > minQuantity) {
 							$input.val(currentValue - 1);  // Decrease by 1
 							$input.trigger('input'); // Trigger input event
+							$button.closest('.quantity-wrapper').find('.current-qty-display').text($input.val());
+
 						}
 					} else if ($button.hasClass('plus')) {
 						// Increase the value but not above maxQuantity
 						if (currentValue < maxQuantity) {
 							$input.val(currentValue + 1);  // Increase by 1
 							$input.trigger('input'); // Trigger input event
+							$button.closest('.quantity-wrapper').find('.current-qty-display').text($input.val());
+
 						}
 					}
 				});

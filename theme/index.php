@@ -30,72 +30,67 @@ $prod_image_2 = get_theme_mod('home_prod_img_2', $default_img);
 
 ?>
 
+<!-- // PRELOAD HERO IMAGES -->
+<?php if (!empty($home_mobile_header)): ?>
+	<link rel="preload" as="image" href="<?php echo esc_url($home_mobile_header); ?>" />
+<?php endif; ?>
+
+<?php if (!empty($bottom_header)): ?>
+	<link rel="preload" as="image" href="<?php echo esc_url($bottom_header); ?>" />
+<?php endif; ?>
+
 <section id="primary">
 	<main id="main">
 		<div class="flex flex-col relative">
 			<!-- Mobile hero -->
 			<div class="mobile-hero-wrapper">
-				<!-- <video class="mobile-hero-video" autoplay muted playsinline loop preload="auto">
-					<?php
-					$video_url = get_theme_mod('about_video_url', 'https://cotidienlabel.com/wp-content/uploads/2025/05/mobile_720_version2_encoded.mp4');
-					?>
-					<source src="<?php echo esc_url($video_url); ?>" type="video/mp4">
-					Your browser does not support the video tag.
-				</video>
-				<div class="video-text-overlay">
-					<h2>COTIDIEN</h2>
-				</div> -->
 				<a href="/shop">
 					<img class="w-full h-full object-cover" src="<?php echo esc_url($home_mobile_header); ?>"
-							alt="Cotidien" />
+						alt="Cotidien" />
 				</a>
 				<div class="video-text-overlay">
-					<h2>– sunlit essentials –</h2>
+					<h2>EXPLORE FALL-WINTER</h2>
 				</div>
 			</div>
 
 			<!-- Desktop image hero -->
 			<div class="desktop-hero-wrapper hidden md:block relative w-full">
-				<!-- The image scales by width; height is automatic -->
-				<img
-					class="block mx-auto w-full h-auto object-contain"
-					src="<?php echo esc_url($bottom_header); ?>"
-					alt="Cotidien" />
+				<a href="/shop">
+					<div class="relative w-full aspect-[4/3]">
+						<img fetchpriority="high" decoding="async" src="<?php echo esc_url($bottom_header); ?>"
+							alt="Cotidien" class="absolute inset-0 w-full h-full object-contain" />
+					</div>
 
-				<!-- Centered + lower text overlay -->
-				<div class="absolute inset-x-0 bottom-40 z-30 flex justify-center">
-					<a href="/shop"
-					class="font-cormorant font-normal antialiased text-[36px] text-white px-8 py-2 hover:brightness-75 [text-shadow:0_1px_6px_rgba(0,0,0,0.3)]">
-					— COTIDIEN CHAPTER I —
-					</a>
-				</div>
+					<div
+						class="absolute inset-x-0 bottom-40 z-30 flex justify-center font-forum font-normal antialiased text-[36px] text-white px-8 py-2 hover:brightness-75 [text-shadow:0_1px_6px_rgba(0,0,0,0.3)]">
+						<h2>EXPLORE FALL-WINTER</h2>
+					</div>
+				</a>
 			</div>
 		</div>
-	<section class="landing-subimages w-full max-w-full mx-auto px-0">
-		<div class="flex max-w-full">
-			<a href="/product/margot-dress-ivory" class="w-1/2 relative flex items-center justify-center overflow-hidden">
-			<img
-				src="<?php echo esc_url($prod_image_1); ?>"
-				alt="Title 1"
-				class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
-			/>
-			<h3 class="font-cormorant uppercase absolute top-[80%] text-white md:text-5xl px-3 py-1 pointer-events-none drop-shadow-lg">
-				margot dress
-			</h3>
-			</a>
+		<section class="landing-subimages w-full max-w-full mx-auto px-0">
+			<div class="flex max-w-full">
+				<a href="/product/eloise-top-in-merlot"
+					class="w-1/2 relative flex items-center justify-center overflow-hidden">
+					<img src="<?php echo esc_url($prod_image_1); ?>" alt="Title 1"
+						class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105" />
+					<h3
+						class="font-forum uppercase absolute top-[80%] text-white md:text-3xl px-3 py-1 pointer-events-none drop-shadow-lg">
+						Eloise Top
+					</h3>
+				</a>
 
-			<a href="/product/soleil-dress" class="w-1/2 relative flex items-center justify-center overflow-hidden">
-			<img
-				src="<?php echo esc_url($prod_image_2); ?>"
-				alt="Title 2"
-				class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105"
-			/>
-			<h3 class="font-cormorant uppercase absolute top-[80%] text-white md:text-5xl px-3 py-1 pointer-events-none drop-shadow-lg">
-				soleil dress
-			</h3>
-			</a>
-		</div>
-	</section>
+				<a href="/product/liora-dress-in-lichen"
+					class="w-1/2 relative flex items-center justify-center overflow-hidden">
+					<img src="<?php echo esc_url($prod_image_2); ?>" alt="Title 2"
+						class="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-105" />
+					<h3
+						class="font-forum uppercase absolute top-[80%] text-white md:text-3xl px-3 py-1 pointer-events-none drop-shadow-lg">
+						Liora Dress
+					</h3>
+				</a>
+			</div>
+		</section>
 
 	</main><!-- #main -->
 </section><!-- #primary -->

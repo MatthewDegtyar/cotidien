@@ -6,13 +6,13 @@ get_header();
 ?>
 
 <main class="privacy-policy-page main-content-width">
-    <h1 class="text-[36px] mb-6 font-cormorant">Privacy Policy</h1>
+    <h1 class="text-[24px] font-forum">Privacy Policy</h1>
 
     <p class="text-sm text-gray-500 mb-6">
-        <strong class="font-semibold">Effective Date:</strong> <em>April 30, 2025</em>
+        Effective Date: <em>April 30, 2025</em>
     </p>
 
-    <div class="space-y-12">
+    <div class="space-y-4">
         <div>
             <p>Cotidien Inc. ("Cotidien", "we", "us", or "our") is committed to protecting your privacy. This Privacy
                 Policy explains how we collect, use, share, and safeguard your personal information when you visit our
@@ -70,13 +70,13 @@ get_header();
             <h2>3. Sharing Your Information</h2>
             <p>We may share your information with:</p>
             <ul>
-                <li><strong>Service Providers:</strong> payment processors, shipping carriers, IT and marketing partners
+                <li>Service Providers: payment processors, shipping carriers, IT and marketing partners
                 </li>
-                <li><strong>Legal Authorities:</strong> if required to comply with the law or protect rights</li>
-                <li><strong>Business Transfers:</strong> in case of a merger, acquisition, or sale of assets</li>
-                <li><strong>Marketing Platforms and Analytics Providers:</strong> e.g., Meta, Google</li>
+                <li>Legal Authorities: if required to comply with the law or protect rights</li>
+                <li>Business Transfers: in case of a merger, acquisition, or sale of assets</li>
+                <li>Marketing Platforms and Analytics Providers: e.g., Meta, Google</li>
             </ul>
-            <p><strong>We do not sell your personal information.</strong></p>
+            <p>We do not sell your personal information.</p>
         </div>
 
         <div>
@@ -96,7 +96,7 @@ get_header();
                 <li>Request data portability</li>
                 <li>Lodge a complaint with your data protection authority</li>
             </ul>
-            <p>To exercise your rights, contact us at <strong>dossier.hui@gmail.com</strong>.</p>
+            <p>To exercise your rights, contact us at <strong>info@cotidienlabel.com</strong>.</p>
         </div>
 
         <div>
@@ -135,7 +135,7 @@ get_header();
                 us at:</p>
             <address class="not-italic text-sm text-gray-700">
                 Cotidien<br>
-                <a href="mailto:dossier.hui@gmail.com" class="underline">dossier.hui@gmail.com</a>
+                <a href="mailto:sophia@cotidienlabel.com" class="underline">info@cotidienlabel.com</a>
             </address>
         </div>
     </div>

@@ -7,6 +7,11 @@
  * @package Cotidien
  */
 
+add_action('wp_head', function () {
+    global $template;
+    echo '<!-- Template file: ' . basename($template) . ' -->';
+});
+
 if (!defined('COTIDIEN_VERSION')) {
     /*
      * Set the theme's version number.
@@ -143,13 +148,31 @@ function custom_title_price_wrapper()
 {
     global $product;
     ?>
-        <h1 class="product_title"><?php the_title(); ?></h1>
-        <span class="mt-2 text-m text-black text-right font-jakarta"><?php echo $product->get_price_html(); ?></span>
+    <h1 class="product_title"><?php the_title(); ?></h1>
+    <span class="mt-2 text-m text-black text-right font-forum"><?php echo $product->get_price_html(); ?></span>
     <?php
 }
 
 function theme_customize_register($wp_customize)
 {
+
+    //////// Section for Early Access Page Images /////////
+    $wp_customize->add_section('early_access_section', array(
+        'title' => __('Early Access Page Images'),
+        'priority' => 31, // appears just below the About section
+    ));
+
+    // Header Image for Early Access
+    $wp_customize->add_setting('early_access_header_img', array(
+        'default' => 'https://plus.unsplash.com/premium_photo-1721268770804-f9db0ce102f8?q=80&w=3870&auto=format&fit=crop',
+        'sanitize_callback' => 'esc_url_raw',
+    ));
+
+    $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'early_access_header_img', array(
+        'label' => __('Header Image'),
+        'section' => 'early_access_section',
+        'settings' => 'early_access_header_img',
+    )));
 
     //////// Section for About Page Images /////////
     $wp_customize->add_section('about_section', array(
@@ -554,8 +577,8 @@ function show_waitlist_overlay_form()
                 <input type="hidden" name="form_id" value="cotidien-form-waitlist">
                 <div class="flex flex-col gap-4 items-center">
                     <div class="text-center">
-                        <h3 class="font-cormorant text-[24px] mb-3">Join the waitlist</h3>
-                        <p class="font-jakarta text-[10px] text-gray-600">We'll notify you when this item is back in stock
+                        <h3 class="font-forum text-[24px] mb-3">Join the waitlist</h3>
+                        <p class="font-forum text-[10px] text-gray-600">We'll notify you when this item is back in stock
                         </p>
                     </div>
                     <input type="email" name="email"
@@ -617,7 +640,7 @@ add_action('init', 'track_form_submission');
 function display_form_submission_message()
 {
     if (get_transient('form_submission_success')) {
-        echo '<div class="form-success-message font-jakarta" style="background-color: #fff; color: black; padding: 10px; text-align: center;">' . esc_html(get_transient('form_submission_success')) . '</div>';
+        echo '<div class="form-success-message font-forum" style="background-color: #fff; color: black; padding: 10px; text-align: center;">' . esc_html(get_transient('form_submission_success')) . '</div>';
         delete_transient('form_submission_success'); // Clear the success message after displaying
     }
 }
@@ -974,7 +997,7 @@ function cotidien_new_styles_banner()
 {
     if (is_shop()) {
         echo '<div class="ref-banner">
-                 <a href="#newsletter" class="ref-link">More looks dropping soon — join the newsletter to see them first</a>
+                 <a href="#newsletter" class="font-forum ref-link">Join the Cotidien newsletter for first access to new collections and early releases</a>
               </div>';
     }
 }
@@ -1016,7 +1039,18 @@ add_action('widgets_init', 'cotidien_widgets_init');
 
 function cotidien_scripts()
 {
+    // Main style
     wp_enqueue_style('cotidien-style', get_stylesheet_uri(), [], time());
+
+    // Google Fonts
+    wp_enqueue_style(
+        'cotidien-fonts',
+        'https://fonts.googleapis.com/css2?family=Forum&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap',
+        [],
+        null
+    );
+
+    // Scripts
     wp_enqueue_script('cotidien-script', get_template_directory_uri() . '/js/script.min.js', array(), time(), true);
 
     if (is_singular() && comments_open() && get_option('thread_comments')) {
@@ -1156,10 +1190,10 @@ function add_three_image_hero_to_shop()
                 <img src="<?php echo esc_url($img3); ?>" alt="Hero Image 3" />
             </div>
             <div class="shop-hero-text-overlay">
-                Dress like a love letter
+                FALL-WINTER
             </div>
-            <a href="/product/margot-dress-ivory/" class="shop-hero-text-subtitle" aria-label="Go to products below">
-                unlock new chapters in your closet →</a>
+            <!-- <a href="/product/margot-dress-ivory/" class="shop-hero-text-subtitle" aria-label="Go to products below">
+                unlock new stories →</a> -->
         </div>
 
         <!-- Mobile Image -->
@@ -1168,10 +1202,10 @@ function add_three_image_hero_to_shop()
                 <img src="<?php echo esc_url($img3); ?>" alt="Hero Image 3" />
             </div>
             <div class="shop-hero-text-mobile-overlay">
-                Dress like a love letter
+                FALL-WINTER
             </div>
-            <a href="/product/margot-dress-ivory/" class="shop-hero-text-subtitle-mobile" aria-label="Go to products below">
-                unlock new chapters in your closet →</a>
+            <!-- <a href="/product/margot-dress-ivory/" class="shop-hero-text-subtitle-mobile" aria-label="Go to products below">
+                unlock new chapters in your closet →</a> -->
         </div>
 
         <?php
@@ -1610,8 +1644,9 @@ function fluidcheckout_change_proceed_to_next_step_button_label($button_label, $
 add_filter('fc_proceed_to_next_step_button_label', 'fluidcheckout_change_proceed_to_next_step_button_label', 10, 3);
 
 // removes the awkward gap between product summary and related products
-function cotidien_remove_default_product_tabs() {
-	remove_action('woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10);
+function cotidien_remove_default_product_tabs()
+{
+    remove_action('woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10);
 }
 add_action('woocommerce_before_single_product', 'cotidien_remove_default_product_tabs', 1);
 
@@ -1624,9 +1659,66 @@ add_action('template_redirect', function () {
         isset($_POST['variation_id']) &&
         is_numeric($_POST['variation_id'])
     ) {
-        wp_safe_redirect( get_permalink() );
+        wp_safe_redirect(get_permalink());
         exit;
     }
 });
+
+add_action('wp', function () {
+    if (!function_exists('WC') || !WC()->cart) {
+        return;
+    }
+
+    // Only act if products param present
+    if (!isset($_GET['products'])) {
+        return;
+    }
+
+    // Decode the products parameter
+    $products_param = urldecode(sanitize_text_field(wp_unslash($_GET['products'])));
+    if (empty($products_param)) {
+        return;
+    }
+
+    // Prevent looping
+    if (isset($_GET['meta_added']) && $_GET['meta_added'] === '1') {
+        return;
+    }
+
+    // Parse items
+    $items = array_filter(array_map('trim', explode(',', $products_param)));
+    foreach ($items as $item) {
+        $parts = array_map('trim', explode(':', $item));
+        $product_id = isset($parts[0]) ? absint($parts[0]) : 0;
+        $qty = isset($parts[1]) ? max(1, absint($parts[1])) : 1;
+
+        if ($product_id > 0) {
+            $prod = wc_get_product($product_id);
+            if ($prod && $prod->is_purchasable()) {
+                WC()->cart->add_to_cart($product_id, $qty);
+            }
+        }
+    }
+
+    // Apply coupon if present
+    if (isset($_GET['coupon']) && !empty($_GET['coupon'])) {
+        $coupon = sanitize_text_field(wp_unslash($_GET['coupon']));
+        if (!WC()->cart->has_discount($coupon)) {
+            WC()->cart->apply_coupon($coupon);
+        }
+    }
+
+    // Redirect to checkout
+    $redirect_url = add_query_arg('meta_added', '1', wc_get_checkout_url());
+    wp_safe_redirect($redirect_url);
+    exit;
+});
+
+// in functions.php
+add_action('wp_enqueue_scripts', function () {
+    wp_dequeue_style('mailpoet-public');
+}, 999);
+
+
 
 
